@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجبيري لتجارة الأدوات المنزلية | Al jubairi</title>
+  <meta name="description" content="الجبيري لتجارة الأدوات المنزلية - معكم في تفاصيل كل منزل. إب – شارع العدين – جوار الزوقري للهواتف." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --navy: #0B1B3D;
+      --navy-2: #132B5E;
+      --navy-soft: #1B3B7B;
+      --red: #C8102E;
+      --red-hover: #A50D26;
+      --gold: #C9A227;
+      --gold-light: #E8CA67;
+      --white: #FFFFFF;
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --text: #10203D;
+      --muted: #5C6B84;
+      --border: #E2E8F2;
+      --success: #15803D;
+      --warn: #B45309;
+      --danger: #B91C1C;
+      --radius: 18px;
+      --shadow-3d: 0 14px 30px -10px rgba(11, 27, 61, 0.16), 0 4px 10px -2px rgba(11, 27, 61, 0.08);
+      --shadow-3d-hover: 0 24px 44px -12px rgba(11, 27, 61, 0.25), 0 8px 18px -4px rgba(200, 16, 46, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Gold Strip */
+    .top-bar {
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: var(--white);
+      font-size: 0.85rem;
+      border-bottom: 2px solid var(--gold);
+    }
+    .top-bar-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 8px 0;
+    }
+    .top-bar-item { display: inline-flex; align-items: center; gap: 6px; opacity: 0.95; }
+
+    /* Header */
+    header.main-header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(11, 27, 61, 0.06);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 10px 0; flex-wrap: wrap;
+    }
+    .brand-box { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-logo {
+      height: 54px; width: auto; max-width: 150px; object-fit: contain;
+      background: #fff; border-radius: 10px; padding: 3px 6px;
+      box-shadow: 0 4px 12px rgba(11, 27, 61, 0.08);
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 900; color: var(--navy); line-height: 1.25; }
+    .brand-text span { font-size: 0.78rem; color: var(--gold); font-weight: 700; display: block; }
+
+    .header-search {
+      flex: 1; min-width: 220px; max-width: 440px; position: relative;
+    }
+    .header-search input {
+      width: 100%; padding: 11px 44px 11px 16px;
+      border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+    .header-search input:focus {
+      outline: none; border-color: var(--navy); background: #fff;
+      box-shadow: 0 0 0 4px rgba(11, 27, 61, 0.08);
+    }
+    .header-search .search-icon {
+      position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      color: var(--navy); transition: 0.2s;
+    }
+    .nav-links a:hover { background: rgba(11, 27, 61, 0.07); color: var(--red); }
+
+    /* Hero Section (3D Luxury Depth) */
+    .hero {
+      padding: 28px 0 18px;
+      background: radial-gradient(circle at 15% 15%, rgba(201, 162, 39, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(200, 16, 46, 0.10), transparent 45%),
+                  linear-gradient(180deg, #EAF0F9 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #1A3A78 100%);
+      color: var(--white); border-radius: 24px; padding: 32px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 22px 45px -15px rgba(11, 27, 61, 0.45);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; left: -60px; bottom: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      background: rgba(201, 162, 39, 0.18); border: 1px solid var(--gold);
+      color: var(--gold-light); padding: 5px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero-card h2 { font-size: clamp(1.45rem, 2.6vw, 2.15rem); font-weight: 900; line-height: 1.35; margin-bottom: 10px; }
+    .hero-card p { color: rgba(255, 255, 255, 0.86); font-size: 0.98rem; margin-bottom: 22px; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 0.92rem;
+      border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-red {
+      background: linear-gradient(135deg, var(--red), #E31837); color: #fff;
+      box-shadow: 0 10px 20px -6px rgba(200, 16, 46, 0.55);
+    }
+    .btn-red:hover { background: var(--red-hover); transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy);
+      box-shadow: 0 10px 20px -6px rgba(201, 162, 39, 0.45);
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--navy); border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--navy); background: rgba(11, 27, 61, 0.04); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16A34A, #22C55E); color: #fff;
+      box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.45);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* Dynamic Banner Showcase */
+    .banner-box {
+      background: var(--white); border-radius: 24px; overflow: hidden;
+      box-shadow: var(--shadow-3d); border: 1px solid var(--border);
+      position: relative; min-height: 270px; display: flex; flex-direction: column;
+    }
+    .banner-slide {
+      flex: 1; position: relative; display: flex; align-items: flex-end;
+      background: linear-gradient(135deg, #10254D, #1D3D7A); color: #fff;
+      min-height: 270px;
+    }
+    .banner-slide img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .banner-overlay {
+      position: relative; z-index: 2; width: 100%; padding: 22px;
+      background: linear-gradient(0deg, rgba(11, 27, 61, 0.88) 0%, rgba(11, 27, 61, 0.35) 65%, transparent 100%);
+    }
+    .banner-overlay h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .banner-overlay p { font-size: 0.9rem; opacity: 0.9; }
+    .banner-dots {
+      position: absolute; top: 14px; left: 14px; z-index: 3; display: flex; gap: 6px;
+    }
+    .banner-dot {
+      width: 10px; height: 10px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,0.45); transition: 0.2s;
+    }
+    .banner-dot.active { background: var(--gold); width: 24px; border-radius: 999px; }
+
+    /* Sections */
+    section.block { padding: 34px 0; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .section-title { display: flex; align-items: center; gap: 10px; }
+    .section-title .accent-bar {
+      width: 6px; height: 30px; border-radius: 999px;
+      background: linear-gradient(180deg, var(--red), var(--gold));
+    }
+    .section-title h2 { font-size: 1.38rem; font-weight: 900; color: var(--navy); }
+    .section-sub { font-size: 0.86rem; color: var(--muted); }
+
+    /* Active Season Banner */
+    .season-card {
+      background: linear-gradient(135deg, #0B1B3D 0%, #1B366B 60%, #7C1023 100%);
+      color: #fff; border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1.2fr 1fr; align-items: center;
+      box-shadow: var(--shadow-3d); border: 1.5px solid var(--gold);
+    }
+    .season-body { padding: 28px; }
+    .season-pill {
+      display: inline-block; background: var(--gold); color: var(--navy);
+      font-weight: 900; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .season-body h3 { font-size: 1.55rem; font-weight: 900; margin-bottom: 8px; }
+    .season-body p { opacity: 0.9; margin-bottom: 14px; font-size: 0.95rem; }
+    .season-dates { font-size: 0.83rem; color: var(--gold-light); margin-bottom: 16px; font-weight: 700; }
+    .season-media { height: 100%; min-height: 220px; background: rgba(255,255,255,0.08); }
+    .season-media img { width: 100%; height: 100%; object-fit: cover; max-height: 300px; }
+
+    /* Categories Grid (3D Cards) */
+    .categories-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
+    }
+    .cat-card {
+      background: var(--white); border-radius: 18px; padding: 18px 14px;
+      text-align: center; cursor: pointer; border: 1.5px solid var(--border);
+      box-shadow: 0 8px 18px -8px rgba(11, 27, 61, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s;
+      transform-style: preserve-3d;
+    }
+    .cat-card:hover, .cat-card.active {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-3d-hover);
+    }
+    .cat-card.active { background: linear-gradient(180deg, #FFFDF5, #FFF); border-color: var(--red); }
+    .cat-icon {
+      width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 16px;
+      background: linear-gradient(135deg, #EEF3FA, #FFFFFF);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.65rem;
+      box-shadow: inset 0 -3px 6px rgba(11, 27, 61, 0.06);
+    }
+    .cat-card h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy); }
+
+    /* Filter Pills */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--navy); font-weight: 700; font-size: 0.86rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--navy); }
+    .filter-pill.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+      box-shadow: 0 6px 14px -4px rgba(11, 27, 61, 0.35);
+    }
+
+    /* Product Cards (3D Depth) */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px;
+    }
+    .product-card {
+      background: var(--white); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-3d);
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.25s;
+    }
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-3d-hover);
+      border-color: rgba(201, 162, 39, 0.65);
+    }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 4/3; background: #F1F5FA; overflow: hidden;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem; flex-direction: column; gap: 6px;
+    }
+    .badges-top {
+      position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 5px; z-index: 2;
+    }
+    .badge {
+      padding: 3px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; color: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+    .badge-new { background: var(--navy); }
+    .badge-featured { background: var(--gold); color: var(--navy); }
+    .badge-offer { background: var(--red); }
+
+    .product-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .product-cat { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .product-title { font-size: 1rem; font-weight: 800; color: var(--navy); line-height: 1.4; }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .price-text { font-size: 1.04rem; font-weight: 900; color: var(--red); }
+    .price-old { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+    .price-ask { font-size: 0.88rem; font-weight: 800; color: var(--navy-soft); background: #EEF3FA; padding: 3px 10px; border-radius: 8px; }
+
+    .avail-badge { font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; }
+    .avail-ok { background: #DCFCE7; color: var(--success); }
+    .avail-out { background: #FEE2E2; color: var(--danger); }
+    .avail-check { background: #FEF3C7; color: var(--warn); }
+
+    /* Empty State (Honest — No Fake Data) */
+    .empty-state {
+      background: var(--white); border: 1.5px dashed #CBD5E1; border-radius: 20px;
+      padding: 36px 20px; text-align: center; color: var(--muted);
+    }
+    .empty-state h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 6px; }
+    .empty-state p { font-size: 0.9rem; max-width: 480px; margin: 0 auto 14px; }
+
+    /* Posts & Tips Cards */
+    .cards-2col { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .info-card {
+      background: var(--white); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-3d);
+      display: flex; flex-direction: column;
+    }
+    .info-card img { width: 100%; height: 190px; object-fit: cover; }
+    .info-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .info-card-tag { font-size: 0.76rem; font-weight: 800; color: var(--gold); }
+    .info-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .info-card p { font-size: 0.9rem; color: var(--muted); white-space: pre-line; }
+
+    /* Footer */
+    footer.main-footer {
+      background: linear-gradient(180deg, var(--navy) 0%, #071229 100%);
+      color: var(--white); margin-top: 40px; border-top: 4px solid var(--gold);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px; padding: 40px 0 28px;
+    }
+    .footer-logo { height: 58px; background: #fff; padding: 4px 8px; border-radius: 10px; margin-bottom: 12px; }
+    .footer-col h4 { color: var(--gold-light); font-size: 1rem; margin-bottom: 12px; font-weight: 800; }
+    .footer-col p, .footer-col a { font-size: 0.9rem; color: rgba(255,255,255,0.84); display: block; margin-bottom: 7px; }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12); padding: 16px 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 0.84rem; color: rgba(255,255,255,0.72);
+    }
+    .admin-trigger {
+      background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 8px;
+      font-size: 0.8rem; cursor: pointer; font-weight: 700;
+    }
+    .admin-trigger:hover { background: var(--gold); color: var(--navy); }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; bottom: 20px; left: 20px; z-index: 95;
+      background: linear-gradient(135deg, #16A34A, #22C55E); color: #fff;
+      padding: 12px 18px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.45);
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: translateY(-3px) scale(1.03); }
+
+    /* Modal (Product Details & Admin Panel) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 18, 41, 0.72);
+      backdrop-filter: blur(6px); z-index: 200; display: none;
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white); width: 100%; max-width: 960px; max-height: 92vh;
+      border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+    }
+    .modal-header {
+      padding: 14px 20px; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .modal-header h3 { font-size: 1.08rem; font-weight: 800; }
+    .modal-close {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      width: 34px; height: 34px; border-radius: 10px; font-size: 1.2rem; cursor: pointer;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+
+    /* Product Detail Layout */
+    .pd-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; }
+    .pd-main-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px;
+      background: #F1F5FA; border: 1px solid var(--border);
+    }
+    .pd-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .pd-thumbs img {
+      width: 68px; height: 68px; object-fit: cover; border-radius: 10px; cursor: pointer;
+      border: 2px solid transparent; opacity: 0.75;
+    }
+    .pd-thumbs img.active, .pd-thumbs img:hover { border-color: var(--red); opacity: 1; }
+    .pd-specs {
+      background: var(--bg); border-radius: 14px; padding: 14px; margin: 14px 0;
+      border: 1px solid var(--border);
+    }
+    .pd-specs h4 { font-size: 0.92rem; color: var(--navy); margin-bottom: 6px; }
+    .pd-specs ul { padding-right: 18px; font-size: 0.88rem; color: var(--text); }
+    .pd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* Admin Dashboard Styles */
+    .admin-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--border); padding-bottom: 10px;
+    }
+    .admin-tab {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--navy); font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .admin-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.83rem; font-weight: 800; color: var(--navy); }
+    .field input, .field select, .field textarea {
+      padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 0.9rem; background: #fff;
+    }
+    .field textarea { min-height: 85px; resize: vertical; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .admin-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .admin-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--bg); padding: 12px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .admin-item-info { display: flex; align-items: center; gap: 10px; }
+    .admin-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #fff; border: 1px solid var(--border); }
+    .alert-box {
+      padding: 12px 15px; border-radius: 12px; font-size: 0.86rem; margin-bottom: 14px;
+      border: 1px solid #F59E0B; background: #FFFBEB; color: #92400E;
+    }
+    .alert-ok { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 300;
+      background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 700; border-right: 4px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28); display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .season-card, .pd-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-card { padding: 22px; }
+      .brand-logo { height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-item">📍 <span id="top-address">إب – شارع العدين – جوار الزوقري للهواتف</span></span>
+      <span class="top-bar-item">📞 <span id="top-phones">771778110 | 772226081 | 04533827</span></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="brand-box" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <img src="assets/logo.png" alt="شعار الجبيري لتجارة الأدوات المنزلية" class="brand-logo" />
+        <div class="brand-text">
+          <h1 id="hdr-brand-ar">الجبيري لتجارة الأدوات المنزلية</h1>
+          <span id="hdr-slogan">معكم في تفاصيل كل منزل</span>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="global-search" placeholder="ابحث عن قدر، ثلاجة شاي، شولة، موديل..." oninput="handleSearch(this.value)" />
+      </div>
+
+      <nav class="nav-links">
+        <a href="#categories-sec">الأقسام</a>
+        <a href="#catalog-sec">الكتالوج</a>
+        <a href="#offers-sec">العروض</a>
+        <a href="#news-sec">جديد الجبيري</a>
+        <a href="#tips-sec">معلومة من الجبيري</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero + Main Banner -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <div class="hero-badge">✨ <span id="hero-brand-en">Al jubairi</span> — <span id="hero-slogan">معكم في تفاصيل كل منزل</span></div>
+        <h2 id="hero-welcome-title">أهلاً بكم في محلات الجبيري لتجارة الأدوات المنزلية</h2>
+        <p id="hero-welcome-sub">تصفحوا أحدث الأدوات المنزلية وأواني الطبخ والضيافة بسهولة، وتواصلوا معنا مباشرة عبر واتساب لأي استفسار أو طلب.</p>
+        <div class="hero-actions">
+          <a href="#catalog-sec" class="btn btn-gold">تصفح الكتالوج</a>
+          <a id="hero-wa-btn" href="https://wa.me/967771778110" target="_blank" rel="noopener" class="btn btn-red">تواصل عبر واتساب</a>
+        </div>
+      </div>
+
+      <div class="banner-box" id="main-banner-box">
+        <div class="banner-slide" id="banner-slide-content">
+          <div class="banner-overlay">
+            <h3>الجبيري لتجارة الأدوات المنزلية</h3>
+            <p>معكم في تفاصيل كل منزل — إب، شارع العدين، جوار الزوقري للهواتف</p>
+          </div>
+        </div>
+        <div class="banner-dots" id="banner-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Season Section (Hidden automatically if no active published season) -->
+  <section class="block" id="season-sec" style="display:none;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>مواسم الجبيري</h2>
+        </div>
+      </div>
+      <div id="active-season-container"></div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="block" id="categories-sec">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>أقسام المنتجات</h2>
+        </div>
+        <span class="section-sub">اضغط على أي قسم لتصفية الكتالوج مباشرة</span>
+      </div>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Catalog -->
+  <section class="block" id="catalog-sec">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>كتالوج المنتجات</h2>
+        </div>
+        <span class="section-sub" id="catalog-count"></span>
+      </div>
+
+      <div class="filter-bar" id="catalog-filters">
+        <button class="filter-pill active" data-filter="all" onclick="setQuickFilter('all', this)">الكل</button>
+        <button class="filter-pill" data-filter="new" onclick="setQuickFilter('new', this)">وصل حديثاً</button>
+        <button class="filter-pill" data-filter="featured" onclick="setQuickFilter('featured', this)">اختيارات الجبيري</button>
+        <button class="filter-pill" data-filter="offer" onclick="setQuickFilter('offer', this)">العروض والخصومات</button>
+        <button class="filter-pill" data-filter="season" onclick="setQuickFilter('season', this)">منتجات المواسم</button>
+      </div>
+
+      <div class="products-grid" id="catalog-grid"></div>
+    </div>
+  </section>
+
+  <!-- New Arrivals Spotlight -->
+  <section class="block" id="new-sec" style="display:none;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>وصل حديثاً</h2>
+        </div>
+      </div>
+      <div class="products-grid" id="new-grid"></div>
+    </div>
+  </section>
+
+  <!-- Featured Products Spotlight -->
+  <section class="block" id="featured-sec" style="display:none;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>المنتجات المميزة — اختيارات الجبيري</h2>
+        </div>
+      </div>
+      <div class="products-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <!-- Offers Section -->
+  <section class="block" id="offers-sec">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>العروض والخصومات</h2>
+        </div>
+      </div>
+      <div class="products-grid" id="offers-grid"></div>
+    </div>
+  </section>
+
+  <!-- News / Latest Updates -->
+  <section class="block" id="news-sec">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>جديد الجبيري</h2>
+        </div>
+      </div>
+      <div class="cards-2col" id="posts-grid"></div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="block" id="tips-sec">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="accent-bar"></span>
+          <h2>معلومة من الجبيري</h2>
+        </div>
+        <span class="section-sub">نصائح عملية لاختيار الأدوات المنزلية والعناية بها</span>
+      </div>
+      <div class="cards-2col" id="tips-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/logo.png" alt="شعار الجبيري" class="footer-logo" />
+          <h4 id="ftr-brand">الجبيري لتجارة الأدوات المنزلية</h4>
+          <p id="ftr-slogan">معكم في تفاصيل كل منزل</p>
+        </div>
+        <div class="footer-col">
+          <h4>العنوان والتواصل</h4>
+          <p>📍 <span id="ftr-address">إب – شارع العدين – جوار الزوقري للهواتف</span></p>
+          <a id="ftr-wa" href="https://wa.me/967771778110" target="_blank" rel="noopener">💬 واتساب الرئيسي: 771778110</a>
+          <a id="ftr-phone2" href="tel:772226081">📱 رقم التواصل الثاني: 772226081</a>
+          <a id="ftr-landline" href="tel:04533827">☎️ الهاتف الأرضي: 04533827</a>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <a href="#categories-sec">أقسام المنتجات</a>
+          <a href="#catalog-sec">كتالوج المنتجات</a>
+          <a href="#offers-sec">العروض والخصومات</a>
+          <a href="#tips-sec">معلومة من الجبيري</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yr"></span> الجبيري لتجارة الأدوات المنزلية (Al jubairi) — جميع الحقوق محفوظة.</span>
+        <button class="admin-trigger" onclick="openAdminModal()">🔐 لوحة الإدارة</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floating-wa" class="wa-float" href="https://wa.me/967771778110" target="_blank" rel="noopener">
+    💬 تواصل واتساب
+  </a>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="product-modal" onclick="if(event.target===this) closeProductModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="pm-title">تفاصيل المنتج</h3>
+        <button class="modal-close" onclick="closeProductModal()">×</button>
+      </div>
+      <div class="modal-body" id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="admin-modal" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal-card" style="max-width: 1080px;">
+      <div class="modal-header">
+        <h3>🔐 لوحة إدارة موقع الجبيري</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="admin-logout-btn" class="btn btn-red btn-sm" style="display:none;" onclick="adminLogout()">تسجيل الخروج</button>
+          <button class="modal-close" onclick="closeAdminModal()">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="admin-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. State & Supabase Initialization
+    // =========================================================================
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const CFG = window.ALJUBAIRI_CONFIG || {};
+    const HAS_SUPABASE = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
+    const sb = HAS_SUPABASE ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+
+    const DEFAULT_SETTINGS = {
+      id: 1,
+      brand_ar: 'الجبيري لتجارة الأدوات المنزلية',
+      brand_en: 'Al jubairi',
+      slogan: 'معكم في تفاصيل كل منزل',
+      welcome_title: 'أهلاً بكم في محلات الجبيري لتجارة الأدوات المنزلية',
+      welcome_subtitle: 'تشكيلة مختارة من أجود الأدوات المنزلية وأواني الطبخ والضيافة لبيوتكم في إب',
+      address: 'إب – شارع العدين – جوار الزوقري للهواتف',
+      whatsapp: '771778110',
+      phone_secondary: '772226081',
+      landline: '04533827'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat-1', name: 'القدور والمقالي', icon: '🍳', sort_order: 1, is_published: true },
+      { id: 'cat-2', name: 'قدور الضغط', icon: '🍲', sort_order: 2, is_published: true },
+      { id: 'cat-3', name: 'الشولات', icon: '🔥', sort_order: 3, is_published: true },
+      { id: 'cat-4', name: 'التنور', icon: '🫓', sort_order: 4, is_published: true },
+      { id: 'cat-5', name: 'أدوات الطبخ', icon: '🥄', sort_order: 5, is_published: true },
+      { id: 'cat-6', name: 'أباريق الشاي', icon: '🫖', sort_order: 6, is_published: true },
+      { id: 'cat-7', name: 'ثلاجات الشاي الزجاجية', icon: '🧴', sort_order: 7, is_published: true },
+      { id: 'cat-8', name: 'الأكواب والفناجين', icon: '☕', sort_order: 8, is_published: true },
+      { id: 'cat-9', name: 'أدوات التنظيم', icon: '🧺', sort_order: 9, is_published: true },
+      { id: 'cat-10', name: 'الأدوات المنزلية الأخرى', icon: '🏠', sort_order: 10, is_published: true }
+    ];
+
+    const state = {
+      settings: { ...DEFAULT_SETTINGS },
+      categories: [],
+      products: [],
+      seasons: [],
+      banners: [],
+      posts: [],
+      tips: [],
+      selectedCategory: 'all',
+      quickFilter: 'all',
+      searchQuery: '',
+      bannerIdx: 0,
+      adminUser: null,
+      demoAdminLoggedIn: false,
+      activeAdminTab: 'products',
+      editingId: null
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function formatYER(val) {
+      if (val === null || val === undefined || val === '') return '';
+      return Number(val).toLocaleString('ar-YE') + ' ريال يمني';
+    }
+
+    function waBaseUrl() {
+      const num = String(state.settings.whatsapp || '771778110').replace(/\D/g, '');
+      const full = num.startsWith('967') ? num : '967' + num;
+      return `https://wa.me/${full}`;
+    }
+
+    // =========================================================================
+    // 2. Data Loading (Supabase Live OR Local Preview Fallback)
+    // =========================================================================
+    const LOCAL_KEY = 'aljubairi_preview_data_v1';
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
+          state.categories = d.categories?.length ? d.categories : [...DEFAULT_CATEGORIES];
+          state.products = d.products || [];
+          state.seasons = d.seasons || [];
+          state.banners = d.banners || [];
+          state.posts = d.posts || [];
+          state.tips = d.tips || [];
+          return;
+        }
+      } catch (e) {}
+      state.settings = { ...DEFAULT_SETTINGS };
+      state.categories = [...DEFAULT_CATEGORIES];
+      state.products = [];
+      state.seasons = [];
+      state.banners = [];
+      state.posts = [];
+      state.tips = [];
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({
+        settings: state.settings,
+        categories: state.categories,
+        products: state.products,
+        seasons: state.seasons,
+        banners: state.banners,
+        posts: state.posts,
+        tips: state.tips
+      }));
+    }
+
+    async function loadAllData() {
+      if (!HAS_SUPABASE) {
+        loadLocalData();
+        renderAll();
+        checkHashProduct();
+        return;
+      }
+      try {
+        const [sRes, cRes, pRes, seaRes, bRes, postRes, tipRes] = await Promise.all([
+          sb.from('store_settings').select('*').eq('id', 1).maybeSingle(),
+          sb.from('categories').select('*').order('sort_order', { ascending: true }),
+          sb.from('products').select('*').order('created_at', { ascending: false }),
+          sb.from('seasons').select('*').order('created_at', { ascending: false }),
+          sb.from('banners').select('*').order('sort_order', { ascending: true }),
+          sb.from('posts').select('*').order('created_at', { ascending: false }),
+          sb.from('tips').select('*').order('created_at', { ascending: false })
+        ]);
+        if (sRes.data) state.settings = { ...DEFAULT_SETTINGS, ...sRes.data };
+        state.categories = cRes.data || [];
+        state.products = pRes.data || [];
+        state.seasons = seaRes.data || [];
+        state.banners = bRes.data || [];
+        state.posts = postRes.data || [];
+        state.tips = tipRes.data || [];
+      } catch (err) {
+        console.error(err);
+        showToast('تعذر الاتصال بقاعدة البيانات حالياً');
+      }
+      renderAll();
+      checkHashProduct();
+    }
+
+    // =========================================================================
+    // 3. Storefront Rendering
+    // =========================================================================
+    function renderAll() {
+      renderSettings();
+      renderBanners();
+      renderActiveSeason();
+      renderCategories();
+      renderCatalog();
+      renderSpotlights();
+      renderPosts();
+      renderTips();
+    }
+
+    function renderSettings() {
+      const s = state.settings;
+      document.getElementById('top-address').textContent = s.address;
+      document.getElementById('top-phones').textContent = `${s.whatsapp} | ${s.phone_secondary} | ${s.landline}`;
+      document.getElementById('hdr-brand-ar').textContent = s.brand_ar;
+      document.getElementById('hdr-slogan').textContent = s.slogan;
+      document.getElementById('hero-brand-en').textContent = s.brand_en;
+      document.getElementById('hero-slogan').textContent = s.slogan;
+      document.getElementById('hero-welcome-title').textContent = s.welcome_title;
+      document.getElementById('hero-welcome-sub').textContent = s.welcome_subtitle;
+      document.getElementById('ftr-brand').textContent = s.brand_ar;
+      document.getElementById('ftr-slogan').textContent = s.slogan;
+      document.getElementById('ftr-address').textContent = s.address;
+
+      const waUrl = waBaseUrl();
+      document.getElementById('hero-wa-btn').href = waUrl;
+      document.getElementById('floating-wa').href = waUrl;
+      document.getElementById('ftr-wa').href = waUrl;
+      document.getElementById('ftr-wa').textContent = `💬 واتساب الرئيسي: ${s.whatsapp}`;
+      document.getElementById('ftr-phone2').href = `tel:${s.phone_secondary}`;
+      document.getElementById('ftr-phone2').textContent = `📱 رقم التواصل الثاني: ${s.phone_secondary}`;
+      document.getElementById('ftr-landline').href = `tel:${s.landline}`;
+      document.getElementById('ftr-landline').textContent = `☎️ الهاتف الأرضي: ${s.landline}`;
+    }
+
+    function renderBanners() {
+      const pubBanners = state.banners.filter(b => b.is_published);
+      const slideEl = document.getElementById('banner-slide-content');
+      const dotsEl = document.getElementById('banner-dots');
+
+      if (!pubBanners.length) {
+        slideEl.innerHTML = `
+          <div class="banner-overlay">
+            <h3>${esc(state.settings.brand_ar)}</h3>
+            <p>${esc(state.settings.slogan)} — ${esc(state.settings.address)}</p>
+          </div>`;
+        dotsEl.innerHTML = '';
+        return;
+      }
+
+      if (state.bannerIdx >= pubBanners.length) state.bannerIdx = 0;
+      const b = pubBanners[state.bannerIdx];
+      slideEl.innerHTML = `
+        ${b.image_url ? `<img src="${esc(b.image_url)}" alt="${esc(b.title)}" />` : ''}
+        <div class="banner-overlay">
+          <h3>${esc(b.title)}</h3>
+          ${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ''}
+        </div>`;
+
+      dotsEl.innerHTML = pubBanners.map((_, i) =>
+        `<button class="banner-dot ${i === state.bannerIdx ? 'active' : ''}" onclick="setBanner(${i})"></button>`
+      ).join('');
+    }
+
+    function setBanner(i) { state.bannerIdx = i; renderBanners(); }
+
+    function renderActiveSeason() {
+      const activeSeasons = state.seasons.filter(s => s.is_published && s.is_active);
+      const sec = document.getElementById('season-sec');
+      const box = document.getElementById('active-season-container');
+      if (!activeSeasons.length) { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      const s = activeSeasons[0];
+      const dates = (s.start_date || s.end_date)
+        ? `📅 ${s.start_date ? 'من ' + s.start_date : ''} ${s.end_date ? 'إلى ' + s.end_date : ''}` : '';
+      box.innerHTML = `
+        <div class="season-card">
+          <div class="season-body">
+            <span class="season-pill">🌟 الموسم الحالي</span>
+            <h3>${esc(s.title)}</h3>
+            <p>${esc(s.description || '')}</p>
+            ${dates ? `<div class="season-dates">${esc(dates)}</div>` : ''}
+            <button class="btn btn-gold" onclick="filterBySeason('${esc(s.id)}')">عرض منتجات هذا الموسم</button>
+          </div>
+          <div class="season-media">
+            ${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" />` : `<div class="product-placeholder" style="color:#fff;">موسم ${esc(s.title)}</div>`}
+          </div>
+        </div>`;
+    }
+
+    function filterBySeason(seasonId) {
+      state.selectedCategory = 'all';
+      state.quickFilter = 'season:' + seasonId;
+      document.querySelectorAll('#catalog-filters .filter-pill').forEach(b => b.classList.remove('active'));
+      renderCategories();
+      renderCatalog();
+      document.getElementById('catalog-sec').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCategories() {
+      const pubCats = state.categories.filter(c => c.is_published);
+      const grid = document.getElementById('categories-grid');
+      const allBtn = `
+        <div class="cat-card ${state.selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">
+          <div class="cat-icon">✨</div>
+          <h3>جميع الأقسام</h3>
+        </div>`;
+      grid.innerHTML = allBtn + pubCats.map(c => `
+        <div class="cat-card ${state.selectedCategory === c.id ? 'active' : ''}" onclick="selectCategory('${esc(c.id)}')">
+          <div class="cat-icon">${esc(c.icon || '🏠')}</div>
+          <h3>${esc(c.name)}</h3>
+        </div>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      if (String(state.quickFilter).startsWith('season:')) state.quickFilter = 'all';
+      renderCategories();
+      renderCatalog();
+      document.getElementById('catalog-sec').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setQuickFilter(type, btn) {
+      state.quickFilter = type;
+      document.querySelectorAll('#catalog-filters .filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function getCategoryName(catId) {
+      const c = state.categories.find(x => x.id === catId);
+      return c ? c.name : 'أدوات منزلية';
+    }
+
+    function availBadgeHtml(status) {
+      if (status === 'متوفر') return '<span class="avail-badge avail-ok">متوفر</span>';
+      if (status === 'غير متوفر حالياً') return '<span class="avail-badge avail-out">غير متوفر حالياً</span>';
+      return '<span class="avail-badge avail-check">يحتاج إلى تأكيد</span>';
+    }
+
+    function productCardHtml(p) {
+      const priceHtml = (p.show_price && p.price !== null && p.price !== '')
+        ? `<div><span class="price-text">${formatYER(p.price)}</span>${(p.is_offer && p.old_price) ? `<span class="price-old">${formatYER(p.old_price)}</span>` : ''}</div>`
+        : `<span class="price-ask">اسأل عن السعر</span>`;
+
+      return `
+        <article class="product-card" onclick="openProductModal('${esc(p.id)}')">
+          <div class="product-img-wrap">
+            <div class="badges-top">
+              ${p.is_offer ? `<span class="badge badge-offer">${esc(p.offer_label || 'عرض خاص')}</span>` : ''}
+              ${p.is_new ? `<span class="badge badge-new">جديد</span>` : ''}
+              ${p.is_featured ? `<span class="badge badge-featured">مميز</span>` : ''}
+            </div>
+            ${p.main_image
+              ? `<img src="${esc(p.main_image)}" alt="${esc(p.name)}" loading="lazy" />`
+              : `<div class="product-placeholder"><span>📷</span><span>لا توجد صورة بعد</span></div>`}
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${esc(getCategoryName(p.category_id))}${p.model_number ? ` • موديل: ${esc(p.model_number)}` : ''}</div>
+            <h3 class="product-title">${esc(p.name)}</h3>
+            <div class="product-meta">
+              ${priceHtml}
+              ${availBadgeHtml(p.availability)}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderCatalog() {
+      const pubProducts = state.products.filter(p => p.is_published);
+      const activeSeasonIds = state.seasons.filter(s => s.is_published && s.is_active).map(s => s.id);
+
+      let list = pubProducts.filter(p => {
+        if (state.selectedCategory !== 'all' && p.category_id !== state.selectedCategory) return false;
+        if (state.quickFilter === 'new' && !p.is_new) return false;
+        if (state.quickFilter === 'featured' && !p.is_featured) return false;
+        if (state.quickFilter === 'offer' && !p.is_offer) return false;
+        if (state.quickFilter === 'season') {
+          const sids = Array.isArray(p.season_ids) ? p.season_ids : [];
+          if (!sids.some(id => activeSeasonIds.includes(id)) && !sids.length) return false;
+        }
+        if (String(state.quickFilter).startsWith('season:')) {
+          const targetSeason = state.quickFilter.split(':')[1];
+          const sids = Array.isArray(p.season_ids) ? p.season_ids : [];
+          if (!sids.includes(targetSeason)) return false;
+        }
+        if (state.searchQuery) {
+          const hay = `${p.name} ${p.model_number || ''} ${p.description || ''} ${getCategoryName(p.category_id)}`.toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('catalog-count').textContent = list.length ? `عرض ${list.length} منتج` : '';
+      const grid = document.getElementById('catalog-grid');
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h3>لا توجد منتجات مطابقة حالياً</h3>
+            <p>يتم تحديث الكتالوج باستمرار بالمنتجات والأسعار المعتمدة من محلات الجبيري. يمكنك التواصل معنا مباشرة للاستفسار عن أي منتج.</p>
+            <a href="${waBaseUrl()}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 استفسر عبر واتساب</a>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(productCardHtml).join('');
+    }
+
+    function renderSpotlights() {
+      const pub = state.products.filter(p => p.is_published);
+      const newItems = pub.filter(p => p.is_new).slice(0, 8);
+      const featItems = pub.filter(p => p.is_featured).slice(0, 8);
+      const offerItems = pub.filter(p => p.is_offer);
+
+      const newSec = document.getElementById('new-sec');
+      newSec.style.display = newItems.length ? 'block' : 'none';
+      document.getElementById('new-grid').innerHTML = newItems.map(productCardHtml).join('');
+
+      const featSec = document.getElementById('featured-sec');
+      featSec.style.display = featItems.length ? 'block' : 'none';
+      document.getElementById('featured-grid').innerHTML = featItems.map(productCardHtml).join('');
+
+      const offerGrid = document.getElementById('offers-grid');
+      offerGrid.innerHTML = offerItems.length
+        ? offerItems.map(productCardHtml).join('')
+        : `<div class="empty-state" style="grid-column:1/-1;"><h3>لا توجد عروض مفعلة حالياً</h3><p>تابع هذه الصفحة باستمرار للاطلاع على عروض وخصومات الجبيري المعتمدة فور إطلاقها.</p></div>`;
+    }
+
+    function renderPosts() {
+      const pub = state.posts.filter(x => x.is_published);
+      const grid = document.getElementById('posts-grid');
+      if (!pub.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>لا توجد مستجدات منشورة حالياً</h3><p>سيتم نشر أخبار ووصول البضائع الجديدة في محلات الجبيري هنا.</p></div>`;
+        return;
+      }
+      grid.innerHTML = pub.map(item => `
+        <article class="info-card">
+          ${item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(item.title)}" loading="lazy" />` : ''}
+          <div class="info-card-body">
+            <span class="info-card-tag">📢 جديد الجبيري</span>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.content)}</p>
+          </div>
+        </article>`).join('');
+    }
+
+    function renderTips() {
+      const pub = state.tips.filter(x => x.is_published);
+      const grid = document.getElementById('tips-grid');
+      if (!pub.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>قريباً حلقات معلومة من الجبيري</h3><p>نصائح وإرشادات عملية لاختيار الأدوات المنزلية والعناية بها.</p></div>`;
+        return;
+      }
+      grid.innerHTML = pub.map(item => `
+        <article class="info-card">
+          ${item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(item.title)}" loading="lazy" />` : ''}
+          <div class="info-card-body">
+            <span class="info-card-tag">💡 معلومة من الجبيري ${item.episode_number ? '— ' + esc(item.episode_number) : ''}</span>
+            <h3>${esc(item.title)}</h3>
+            ${item.summary ? `<p style="font-weight:700;color:var(--navy);">${esc(item.summary)}</p>` : ''}
+            <p>${esc(item.content)}</p>
+          </div>
+        </article>`).join('');
+    }
+
+    // =========================================================================
+    // 4. Product Detail Modal + Exact WhatsApp Link + Share Link
+    // =========================================================================
+    function buildProductShareUrl(productId) {
+      const base = window.location.href.split('#')[0];
+      return `${base}#product=${encodeURIComponent(productId)}`;
+    }
+
+    function buildWhatsAppMessage(p) {
+      const lines = [
+        'السلام عليكم، شاهدت هذا المنتج في موقع الجبيري وأرغب بالاستفسار عنه.',
+        '',
+        `اسم المنتج: ${p.name}`
+      ];
+      if (p.model_number) lines.push(`رقم المنتج: ${p.model_number}`);
+      if (p.show_price && p.price !== null && p.price !== '') {
+        lines.push(`السعر: ${formatYER(p.price)}`);
+      } else {
+        lines.push('السعر: أرغب بالاستفسار عن السعر');
+      }
+      lines.push(`رابط المنتج: ${buildProductShareUrl(p.id)}`);
+      return `${waBaseUrl()}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function openProductModal(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      history.replaceState(null, '', '#product=' + encodeURIComponent(p.id));
+
+      const images = [p.main_image, ...(Array.isArray(p.extra_images) ? p.extra_images : [])].filter(Boolean);
+      const specsList = (p.specs || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const similar = state.products
+        .filter(x => x.is_published && x.id !== p.id && x.category_id === p.category_id)
+        .slice(0, 3);
+
+      document.getElementById('pm-title').textContent = p.name;
+      document.getElementById('pm-body').innerHTML = `
+        <div class="pd-grid">
+          <div>
+            ${images.length
+              ? `<img id="pd-active-img" src="${esc(images[0])}" alt="${esc(p.name)}" class="pd-main-img" />`
+              : `<div class="pd-main-img product-placeholder"><span>📷</span><span>لا توجد صورة متاحة</span></div>`}
+            ${images.length > 1 ? `
+              <div class="pd-thumbs">
+                ${images.map((src, i) => `<img src="${esc(src)}" class="${i===0?'active':''}" onclick="switchPdImg(this, '${esc(src)}')" />`).join('')}
+              </div>` : ''}
+          </div>
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="badge badge-new">${esc(getCategoryName(p.category_id))}</span>
+              ${availBadgeHtml(p.availability)}
+              ${p.is_offer ? `<span class="badge badge-offer">${esc(p.offer_label || 'عرض خاص')}</span>` : ''}
+            </div>
+            <h2 style="font-size:1.35rem;color:var(--navy);margin-bottom:6px;">${esc(p.name)}</h2>
+            ${p.model_number ? `<p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">رقم المنتج / الموديل: <strong>${esc(p.model_number)}</strong></p>` : ''}
+            <div style="margin:10px 0 14px;">
+              ${(p.show_price && p.price !== null && p.price !== '')
+                ? `<span class="price-text" style="font-size:1.35rem;">${formatYER(p.price)}</span>${(p.is_offer && p.old_price) ? `<span class="price-old">${formatYER(p.old_price)}</span>` : ''}`
+                : `<span class="price-ask" style="font-size:1rem;">اسأل عن السعر</span>`}
+            </div>
+            ${p.description ? `<p style="font-size:0.93rem;color:var(--text);white-space:pre-line;">${esc(p.description)}</p>` : ''}
+            ${specsList.length ? `
+              <div class="pd-specs">
+                <h4>المواصفات والمميزات</h4>
+                <ul>${specsList.map(li => `<li>${esc(li)}</li>`).join('')}</ul>
+              </div>` : ''}
+            <div class="pd-actions">
+              <a href="${buildWhatsAppMessage(p)}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;">💬 اطلب أو استفسر عبر واتساب</a>
+              <button class="btn btn-outline" onclick="shareProduct('${esc(p.id)}', '${esc(p.name)}')">🔗 مشاركة الرابط</button>
+            </div>
+          </div>
+        </div>
+        ${similar.length ? `
+          <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:12px;">منتجات مشابهة</h4>
+            <div class="products-grid">${similar.map(productCardHtml).join('')}</div>
+          </div>` : ''}
+      `;
+      document.getElementById('product-modal').classList.add('open');
+    }
+
+    function switchPdImg(el, src) {
+      document.getElementById('pd-active-img').src = src;
+      el.parentElement.querySelectorAll('img').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.remove('open');
+      if (location.hash.startsWith('#product=')) history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    async function shareProduct(id, name) {
+      const url = buildProductShareUrl(id);
+      if (navigator.share) {
+        try { await navigator.share({ title: name + ' - الجبيري', url }); return; } catch(e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('تم نسخ رابط المنتج بنجاح');
+      } catch(e) {
+        prompt('انسخ رابط المنتج:', url);
+      }
+    }
+
+    function checkHashProduct() {
+      if (location.hash.startsWith('#product=')) {
+        const id = decodeURIComponent(location.hash.replace('#product=', ''));
+        openProductModal(id);
+      } else if (location.hash === '#admin') {
+        openAdminModal();
+      }
+    }
+
+    // =========================================================================
+    // 5. Real Admin Panel (Supabase Auth + DB + Phone Image Upload + Backup)
+    // =========================================================================
+    async function openAdminModal() {
+      document.getElementById('admin-modal').classList.add('open');
+      if (HAS_SUPABASE) {
+        const { data } = await sb.auth.getSession();
+        state.adminUser = data?.session?.user || null;
+      }
+      renderAdminView();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.remove('open');
+    }
+
+    function isAdminAuthed() {
+      return HAS_SUPABASE ? Boolean(state.adminUser) : state.demoAdminLoggedIn;
+    }
+
+    async function adminLogout() {
+      if (HAS_SUPABASE) {
+        await sb.auth.signOut();
+        state.adminUser = null;
+      } else {
+        state.demoAdminLoggedIn = false;
+      }
+      showToast('تم تسجيل الخروج من لوحة الإدارة');
+      renderAdminView();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adm-email').value.trim();
+      const password = document.getElementById('adm-pass').value;
+      const errBox = document.getElementById('adm-login-err');
+      errBox.textContent = '';
+
+      if (!HAS_SUPABASE) {
+        state.demoAdminLoggedIn = true;
+        showToast('تم الدخول في وضع المعاينة المحلية (قبل ربط Supabase)');
+        renderAdminView();
+        return;
+      }
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errBox.textContent = 'بيانات الدخول غير صحيحة. تأكد من البريد الإلكتروني وكلمة المرور في Supabase Auth.';
+        return;
+      }
+      state.adminUser = data.user;
+      showToast('أهلاً بك في لوحة إدارة الجبيري');
+      await loadAllData();
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      const body = document.getElementById('admin-body');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+      logoutBtn.style.display = isAdminAuthed() ? 'inline-flex' : 'none';
+
+      if (!isAdminAuthed()) {
+        body.innerHTML = `
+          ${!HAS_SUPABASE ? `
+            <div class="alert-box">
+              <strong>⚠️ تنبيه الربط السحابي:</strong> لم يتم إدخال بيانات Supabase في ملف <code>config.js</code> بعد.
+              يمكنك الآن تجربة لوحة الإدارة محلياً لمعاينة الوظائف، وعند إدخال رابط ومفتاح Supabase في <code>config.js</code> ستعمل لوحة الإدارة بقاعدة البيانات الحقيقية تلقائياً وتظهر تحديثاتك لجميع العملاء.
+            </div>` : `
+            <div class="alert-box alert-ok">
+              <strong>✅ متصل بقاعدة بيانات Supabase الحقيقية:</strong> أدخل بريد وكلمة مرور حساب المدير الخاص بك.
+            </div>`}
+          <form onsubmit="handleAdminLogin(event)" style="max-width:420px;margin:16px auto;">
+            ${HAS_SUPABASE ? `
+              <div class="field"><label>البريد الإلكتروني للمدير</label><input type="email" id="adm-email" required placeholder="admin@example.com" /></div>
+              <div class="field"><label>كلمة المرور</label><input type="password" id="adm-pass" required placeholder="••••••••" /></div>
+            ` : `
+              <input type="hidden" id="adm-email" value="preview" />
+              <input type="hidden" id="adm-pass" value="preview" />
+              <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">اضغط الزر أدناه لتجربة جميع شاشات لوحة الإدارة الآن قبل رفع الموقع.</p>
+            `}
+            <div id="adm-login-err" style="color:var(--danger);font-size:0.85rem;margin-bottom:10px;font-weight:700;"></div>
+            <button type="submit" class="btn btn-navy" style="width:100%;">${HAS_SUPABASE ? 'تسجيل الدخول الآمن' : 'دخول لوحة الإدارة (وضع التجربة)'}</button>
+          </form>`;
+        return;
+      }
+
+      const tabs = [
+        ['products', '📦 المنتجات'],
+        ['categories', '🗂️ الأقسام'],
+        ['seasons', '🌟 المواسم'],
+        ['banners', '🖼️ البانرات'],
+        ['posts', '📢 جديد الجبيري'],
+        ['tips', '💡 معلومة من الجبيري'],
+        ['settings', '⚙️ الإعدادات والنسخ الاحتياطي']
+      ];
+
+      body.innerHTML = `
+        ${!HAS_SUPABASE ? `<div class="alert-box"><strong>وضع التجربة المحلية:</strong> التعديلات هنا تُحفظ في متصفحك فقط حتى تقوم بإدخال بيانات Supabase في ملف <code>config.js</code>.</div>` : ''}
+        <div class="admin-tabs">
+          ${tabs.map(([id, label]) => `<button class="admin-tab ${state.activeAdminTab===id?'active':''}" onclick="switchAdminTab('${id}')">${label}</button>`).join('')}
+        </div>
+        <div id="admin-tab-content"></div>`;
+
+      renderAdminTabContent();
+    }
+
+    function switchAdminTab(tab) {
+      state.activeAdminTab = tab;
+      state.editingId = null;
+      renderAdminView();
+    }
+
+    // Upload image from phone/PC to Supabase Storage (or DataURL in preview mode)
+    async function uploadImageFile(file, folder = 'uploads') {
+      if (!file) return '';
+      if (!HAS_SUPABASE) {
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+      }
+      const ext = file.name.split('.').pop() || 'jpg';
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const bucket = CFG.STORAGE_BUCKET || 'media';
+      const { error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
+      if (error) { showToast('فشل رفع الصورة: ' + error.message); return ''; }
+      const { data } = sb.storage.from(bucket).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    // Generic CRUD helpers
+    async function dbUpsert(table, row, localArrKey) {
+      if (HAS_SUPABASE) {
+        const clean = { ...row };
+        if (!clean.id) delete clean.id;
+        const { error } = clean.id
+          ? await sb.from(table).update(clean).eq('id', clean.id)
+          : await sb.from(table).insert(clean);
+        if (error) { showToast('خطأ في الحفظ: ' + error.message); return false; }
+        await loadAllData();
+        return true;
+      } else {
+        const arr = state[localArrKey];
+        if (row.id) {
+          const idx = arr.findIndex(x => x.id === row.id);
+          if (idx >= 0) arr[idx] = { ...arr[idx], ...row };
+          else arr.unshift(row);
+        } else {
+          row.id = 'loc-' + Date.now() + '-' + Math.random().toString(36).slice(2,6);
+          arr.unshift(row);
+        }
+        saveLocalData();
+        renderAll();
+        return true;
+      }
+    }
+
+    async function dbDelete(table, id, localArrKey) {
+      if (!confirm('هل أنت متأكد من الحذف نهائياً؟')) return;
+      if (HAS_SUPABASE) {
+        const { error } = await sb.from(table).delete().eq('id', id);
+        if (error) { showToast('خطأ في الحذف: ' + error.message); return; }
+        await loadAllData();
+      } else {
+        state[localArrKey] = state[localArrKey].filter(x => x.id !== id);
+        saveLocalData();
+        renderAll();
+      }
+      showToast('تم الحذف بنجاح');
+      renderAdminTabContent();
+    }
+
+    function renderAdminTabContent() {
+      const box = document.getElementById('admin-tab-content');
+      const tab = state.activeAdminTab;
+
+      if (tab === 'products') {
+        const editItem = state.editingId ? state.products.find(x => x.id === state.editingId) : null;
+        const selectedSeasons = Array.isArray(editItem?.season_ids) ? editItem.season_ids : [];
+        box.innerHTML = `
+          <form onsubmit="saveProductForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:12px;">${editItem ? '✏️ تعديل منتج' : '➕ إضافة منتج جديد'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>اسم المنتج *</label><input id="p-name" required value="${esc(editItem?.name || '')}" /></div>
+              <div class="field"><label>رقم المنتج أو الموديل (اختياري)</label><input id="p-model" value="${esc(editItem?.model_number || '')}" /></div>
+              <div class="field">
+                <label>القسم</label>
+                <select id="p-cat">
+                  ${state.categories.map(c => `<option value="${esc(c.id)}" ${editItem?.category_id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>حالة التوفر</label>
+                <select id="p-avail">
+                  ${['متوفر','غير متوفر حالياً','يحتاج إلى تأكيد'].map(v => `<option value="${v}" ${(editItem?.availability||'متوفر')===v?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>السعر بالريال اليمني (اختياري)</label><input type="number" step="any" id="p-price" value="${editItem?.price ?? ''}" /></div>
+              <div class="field"><label>السعر السابق للعرض (اختياري)</label><input type="number" step="any" id="p-old-price" value="${editItem?.old_price ?? ''}" /></div>
+              <div class="field"><label>نص شارة العرض (مثال: خصم خاص)</label><input id="p-offer-label" value="${esc(editItem?.offer_label || '')}" /></div>
+              <div class="field"><label>الصورة الرئيسية (ارفع من الهاتف)</label><input type="file" id="p-main-file" accept="image/*" /></div>
+              <div class="field"><label>صور إضافية (يمكن تحديد عدة صور)</label><input type="file" id="p-extra-files" accept="image/*" multiple /></div>
+            </div>
+            <div class="field"><label>الوصف</label><textarea id="p-desc">${esc(editItem?.description || '')}</textarea></div>
+            <div class="field"><label>المواصفات والمميزات (كل ميزة في سطر مستقل)</label><textarea id="p-specs" placeholder="ستانلس ستيل مقاوم للصدأ&#10;قاعدة حرارية متينة">${esc(editItem?.specs || '')}</textarea></div>
+            ${state.seasons.length ? `
+              <div class="field">
+                <label>ربط المنتج بمواسم الجبيري (يمكن اختيار أكثر من موسم):</label>
+                <div class="check-row">
+                  ${state.seasons.map(s => `<label><input type="checkbox" class="p-season-cb" value="${esc(s.id)}" ${selectedSeasons.includes(s.id)?'checked':''} /> ${esc(s.title)}</label>`).join('')}
+                </div>
+              </div>` : ''}
+            <div class="check-row">
+              <label><input type="checkbox" id="p-show-price" ${editItem?.show_price ? 'checked' : ''} /> إظهار السعر للعملاء (إذا أُزيل تظهر "اسأل عن السعر")</label>
+              <label><input type="checkbox" id="p-new" ${editItem?.is_new ? 'checked' : ''} /> وصل حديثاً</label>
+              <label><input type="checkbox" id="p-feat" ${editItem?.is_featured ? 'checked' : ''} /> منتج مميز (اختيارات الجبيري)</label>
+              <label><input type="checkbox" id="p-offer" ${editItem?.is_offer ? 'checked' : ''} /> عرض / خصم فعلي</label>
+              <label><input type="checkbox" id="p-pub" ${(editItem ? editItem.is_published : true) ? 'checked' : ''} /> منشور للزوار (أزل التحديد للحفظ كمسودة)</label>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button type="submit" class="btn btn-red">💾 حفظ المنتج</button>
+              ${editItem ? `<button type="button" class="btn btn-outline" onclick="state.editingId=null;renderAdminTabContent()">إلغاء التعديل</button>` : ''}
+            </div>
+          </form>
+
+          <div class="admin-list">
+            ${state.products.length ? state.products.map(p => `
+              <div class="admin-item">
+                <div class="admin-item-info">
+                  ${p.main_image ? `<img src="${esc(p.main_image)}" class="admin-thumb" />` : `<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center;">📦</div>`}
+                  <div>
+                    <strong>${esc(p.name)}</strong> ${!p.is_published ? '<span class="badge" style="background:#64748B;">مسودة</span>' : ''}<br/>
+                    <small style="color:var(--muted);">${esc(getCategoryName(p.category_id))} • ${p.show_price && p.price ? formatYER(p.price) : 'السعر مخفي'} • ${esc(p.availability)}</small>
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(p.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('products','${esc(p.id)}','products')">حذف</button>
+                </div>
+              </div>`).join('') : '<p style="color:var(--muted);text-align:center;margin-top:14px;">لا توجد منتجات مضافة بعد.</p>'}
+          </div>`;
+      }
+
+      else if (tab === 'categories') {
+        const editItem = state.editingId ? state.categories.find(x => x.id === state.editingId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveCategoryForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:10px;">${editItem ? '✏️ تعديل قسم' : '➕ إضافة قسم جديد'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>اسم القسم *</label><input id="c-name" required value="${esc(editItem?.name || '')}" /></div>
+              <div class="field"><label>أيقونة القسم (إيموجي)</label><input id="c-icon" value="${esc(editItem?.icon || '🏠')}" /></div>
+              <div class="field"><label>الترتيب</label><input type="number" id="c-order" value="${editItem?.sort_order ?? (state.categories.length + 1)}" /></div>
+            </div>
+            <div class="check-row"><label><input type="checkbox" id="c-pub" ${(editItem ? editItem.is_published : true)?'checked':''} /> منشور</label></div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ القسم</button>
+            ${editItem ? `<button type="button" class="btn btn-outline btn-sm" onclick="state.editingId=null;renderAdminTabContent()">إلغاء</button>` : ''}
+          </form>
+          <div class="admin-list">
+            ${state.categories.map(c => `
+              <div class="admin-item">
+                <div><strong>${esc(c.icon || '🏠')} ${esc(c.name)}</strong> ${!c.is_published ? '<span class="badge" style="background:#64748B;">مخفي</span>' : ''}</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(c.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('categories','${esc(c.id)}','categories')">حذف</button>
+                </div>
+              </div>`).join('')}
+          </div>`;
+      }
+
+      else if (tab === 'seasons') {
+        const editItem = state.editingId ? state.seasons.find(x => x.id === state.editingId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveSeasonForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:10px;">${editItem ? '✏️ تعديل موسم' : '➕ إضافة موسم جديد (رمضان، الأعياد، الأعراس...)'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>عنوان الموسم *</label><input id="s-title" required placeholder="مثال: موسم رمضان المبارك" value="${esc(editItem?.title || '')}" /></div>
+              <div class="field"><label>تاريخ البداية</label><input type="date" id="s-start" value="${esc(editItem?.start_date || '')}" /></div>
+              <div class="field"><label>تاريخ النهاية</label><input type="date" id="s-end" value="${esc(editItem?.end_date || '')}" /></div>
+              <div class="field"><label>صورة الموسم (من الهاتف)</label><input type="file" id="s-file" accept="image/*" /></div>
+            </div>
+            <div class="field"><label>وصف الموسم</label><textarea id="s-desc">${esc(editItem?.description || '')}</textarea></div>
+            <div class="check-row">
+              <label><input type="checkbox" id="s-active" ${editItem?.is_active ? 'checked' : ''} /> تفعيل وإبراز هذا الموسم في الصفحة الرئيسية</label>
+              <label><input type="checkbox" id="s-pub" ${(editItem ? editItem.is_published : true)?'checked':''} /> منشور</label>
+            </div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ الموسم</button>
+            ${editItem ? `<button type="button" class="btn btn-outline btn-sm" onclick="state.editingId=null;renderAdminTabContent()">إلغاء</button>` : ''}
+          </form>
+          <div class="admin-list">
+            ${state.seasons.map(s => `
+              <div class="admin-item">
+                <div><strong>${esc(s.title)}</strong> ${s.is_active ? '<span class="badge badge-featured">مفعّل حالياً</span>' : ''} ${!s.is_published ? '<span class="badge" style="background:#64748B;">مسودة</span>' : ''}</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(s.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('seasons','${esc(s.id)}','seasons')">حذف</button>
+                </div>
+              </div>`).join('') || '<p style="color:var(--muted);text-align:center;">لا توجد مواسم مضافة بعد.</p>'}
+          </div>`;
+      }
+
+      else if (tab === 'banners') {
+        const editItem = state.editingId ? state.banners.find(x => x.id === state.editingId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveBannerForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:10px;">${editItem ? '✏️ تعديل بانر' : '➕ إضافة بانر إعلاني رئيسي'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>عنوان البانر *</label><input id="b-title" required value="${esc(editItem?.title || '')}" /></div>
+              <div class="field"><label>وصف مختصر</label><input id="b-sub" value="${esc(editItem?.subtitle || '')}" /></div>
+              <div class="field"><label>صورة البانر (من الهاتف)</label><input type="file" id="b-file" accept="image/*" /></div>
+            </div>
+            <div class="check-row"><label><input type="checkbox" id="b-pub" ${(editItem ? editItem.is_published : true)?'checked':''} /> منشور</label></div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ البانر</button>
+          </form>
+          <div class="admin-list">
+            ${state.banners.map(b => `
+              <div class="admin-item">
+                <div class="admin-item-info">
+                  ${b.image_url ? `<img src="${esc(b.image_url)}" class="admin-thumb" />` : ''}
+                  <strong>${esc(b.title)}</strong> ${!b.is_published ? '<span class="badge" style="background:#64748B;">مسودة</span>' : ''}
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(b.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('banners','${esc(b.id)}','banners')">حذف</button>
+                </div>
+              </div>`).join('') || '<p style="color:var(--muted);text-align:center;">لا توجد بانرات مضافة بعد.</p>'}
+          </div>`;
+      }
+
+      else if (tab === 'posts') {
+        const editItem = state.editingId ? state.posts.find(x => x.id === state.editingId) : null;
+        box.innerHTML = `
+          <form onsubmit="savePostForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:10px;">${editItem ? '✏️ تعديل منشور' : '➕ نشر مستجد في (جديد الجبيري)'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>العنوان *</label><input id="po-title" required value="${esc(editItem?.title || '')}" /></div>
+              <div class="field"><label>صورة مرفقة (اختياري)</label><input type="file" id="po-file" accept="image/*" /></div>
+            </div>
+            <div class="field"><label>نص المنشور *</label><textarea id="po-content" required>${esc(editItem?.content || '')}</textarea></div>
+            <div class="check-row"><label><input type="checkbox" id="po-pub" ${(editItem ? editItem.is_published : true)?'checked':''} /> منشور</label></div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ المنشور</button>
+          </form>
+          <div class="admin-list">
+            ${state.posts.map(x => `
+              <div class="admin-item">
+                <div><strong>${esc(x.title)}</strong> ${!x.is_published ? '<span class="badge" style="background:#64748B;">مسودة</span>' : ''}</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(x.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('posts','${esc(x.id)}','posts')">حذف</button>
+                </div>
+              </div>`).join('') || '<p style="color:var(--muted);text-align:center;">لا توجد منشورات بعد.</p>'}
+          </div>`;
+      }
+
+      else if (tab === 'tips') {
+        const editItem = state.editingId ? state.tips.find(x => x.id === state.editingId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveTipForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:10px;">${editItem ? '✏️ تعديل حلقة' : '➕ إضافة حلقة جديدة في (معلومة من الجبيري)'}</h4>
+            <div class="form-grid">
+              <div class="field"><label>رقم الحلقة (مثال: الحلقة 1)</label><input id="t-ep" value="${esc(editItem?.episode_number || '')}" /></div>
+              <div class="field"><label>عنوان المعلومة *</label><input id="t-title" required value="${esc(editItem?.title || '')}" /></div>
+              <div class="field"><label>صورة الحلقة (اختياري)</label><input type="file" id="t-file" accept="image/*" /></div>
+            </div>
+            <div class="field"><label>ملخص سريع</label><input id="t-sum" value="${esc(editItem?.summary || '')}" /></div>
+            <div class="field"><label>تفاصيل المعلومة *</label><textarea id="t-content" required>${esc(editItem?.content || '')}</textarea></div>
+            <div class="check-row"><label><input type="checkbox" id="t-pub" ${(editItem ? editItem.is_published : true)?'checked':''} /> منشور</label></div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ الحلقة</button>
+          </form>
+          <div class="admin-list">
+            ${state.tips.map(x => `
+              <div class="admin-item">
+                <div><strong>${esc(x.episode_number ? x.episode_number + ' - ' : '')}${esc(x.title)}</strong> ${!x.is_published ? '<span class="badge" style="background:#64748B;">مسودة</span>' : ''}</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-navy btn-sm" onclick="state.editingId='${esc(x.id)}';renderAdminTabContent()">تعديل</button>
+                  <button class="btn btn-outline btn-sm" onclick="dbDelete('tips','${esc(x.id)}','tips')">حذف</button>
+                </div>
+              </div>`).join('') || '<p style="color:var(--muted);text-align:center;">لا توجد حلقات بعد.</p>'}
+          </div>`;
+      }
+
+      else if (tab === 'settings') {
+        const s = state.settings;
+        box.innerHTML = `
+          <form onsubmit="saveSettingsForm(event)" style="background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:12px;">⚙️ بيانات المتجر والتواصل</h4>
+            <div class="form-grid">
+              <div class="field"><label>العنوان الترحيبي</label><input id="st-wtitle" value="${esc(s.welcome_title)}" /></div>
+              <div class="field"><label>النص الترحيبي الفرعي</label><input id="st-wsub" value="${esc(s.welcome_subtitle)}" /></div>
+              <div class="field"><label>العنوان</label><input id="st-addr" value="${esc(s.address)}" /></div>
+              <div class="field"><label>واتساب الرئيسي</label><input id="st-wa" value="${esc(s.whatsapp)}" /></div>
+              <div class="field"><label>رقم التواصل الثاني</label><input id="st-p2" value="${esc(s.phone_secondary)}" /></div>
+              <div class="field"><label>الهاتف الأرضي</label><input id="st-land" value="${esc(s.landline)}" /></div>
+            </div>
+            <button type="submit" class="btn btn-red btn-sm">💾 حفظ الإعدادات</button>
+          </form>
+
+          <div style="margin-top:18px;background:var(--bg);padding:16px;border-radius:16px;border:1px solid var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:8px;">📦 النسخ الاحتياطي وتصدير البيانات</h4>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">يمكنك تنزيل نسخة احتياطية كاملة لجميع المنتجات والأقسام والمواسم والمنشورات بصيغة JSON في أي وقت.</p>
+            <button class="btn btn-navy btn-sm" onclick="exportBackup()">⬇️ تنزيل نسخة احتياطية (JSON)</button>
+          </div>`;
+      }
+    }
+
+    // Form Save Handlers
+    async function saveProductForm(e) {
+      e.preventDefault();
+      const existing = state.editingId ? state.products.find(x => x.id === state.editingId) : null;
+      const mainFile = document.getElementById('p-main-file').files[0];
+      const extraFiles = Array.from(document.getElementById('p-extra-files').files || []);
+
+      showToast('جاري الحفظ...');
+      let mainUrl = existing?.main_image || '';
+      if (mainFile) mainUrl = await uploadImageFile(mainFile, 'products');
+
+      let extraUrls = Array.isArray(existing?.extra_images) ? [...existing.extra_images] : [];
+      for (const f of extraFiles) {
+        const u = await uploadImageFile(f, 'products');
+        if (u) extraUrls.push(u);
+      }
+
+      const seasonIds = Array.from(document.querySelectorAll('.p-season-cb:checked')).map(cb => cb.value);
+      const priceRaw = document.getElementById('p-price').value;
+      const oldPriceRaw = document.getElementById('p-old-price').value;
+
+      const row = {
+        id: existing?.id,
+        name: document.getElementById('p-name').value.trim(),
+        model_number: document.getElementById('p-model').value.trim(),
+        category_id: document.getElementById('p-cat').value || null,
+        availability: document.getElementById('p-avail').value,
+        price: priceRaw !== '' ? Number(priceRaw) : null,
+        old_price: oldPriceRaw !== '' ? Number(oldPriceRaw) : null,
+        offer_label: document.getElementById('p-offer-label').value.trim(),
+        description: document.getElementById('p-desc').value.trim(),
+        specs: document.getElementById('p-specs').value.trim(),
+        main_image: mainUrl,
+        extra_images: extraUrls,
+        season_ids: seasonIds,
+        show_price: document.getElementById('p-show-price').checked,
+        is_new: document.getElementById('p-new').checked,
+        is_featured: document.getElementById('p-feat').checked,
+        is_offer: document.getElementById('p-offer').checked,
+        is_published: document.getElementById('p-pub').checked
+      };
+
+      if (await dbUpsert('products', row, 'products')) {
+        state.editingId = null;
+        showToast('تم حفظ المنتج بنجاح');
+        renderAdminTabContent();
+      }
+    }
+
+    async function saveCategoryForm(e) {
+      e.preventDefault();
+      const row = {
+        id: state.editingId || undefined,
+        name: document.getElementById('c-name').value.trim(),
+        icon: document.getElementById('c-icon').value.trim() || '🏠',
+        sort_order: Number(document.getElementById('c-order').value || 0),
+        is_published: document.getElementById('c-pub').checked
+      };
+      if (await dbUpsert('categories', row, 'categories')) {
+        state.editingId = null;
+        showToast('تم حفظ القسم بنجاح');
+        renderAdminTabContent();
+      }
+    }
+
+    async function saveSeasonForm(e) {
+      e.preventDefault();
+      const existing = state.editingId ? state.seasons.find(x => x.id === state.editingId) : null;
+      const f = document.getElementById('s-file').files[0];
+      let img = existing?.image_url || '';
+      if (f) img = await uploadImageFile(f, 'seasons');
+      const row = {
+        id: existing?.id,
+        title: document.getElementById('s-title').value.trim(),
+        description: document.getElementById('s-desc').value.trim(),
+        start_date: document.getElementById('s-start').value || null,
+        end_date: document.getElementById('s-end').value || null,
+        image_url: img,
+        is_active: document.getElementById('s-active').checked,
+        is_published: document.getElementById('s-pub').checked
+      };
+      if (await dbUpsert('seasons', row, 'seasons')) {
+        state.editingId = null;
+        showToast('تم حفظ الموسم بنجاح');
+        renderAdminTabContent();
+      }
+    }
+
+    async function saveBannerForm(e) {
+      e.preventDefault();
+      const existing = state.editingId ? state.banners.find(x => x.id === state.editingId) : null;
+      const f = document.getElementById('b-file').files[0];
+      let img = existing?.image_url || '';
+      if (f) img = await uploadImageFile(f, 'banners');
+      const row = {
+        id: existing?.id,
+        title: document.getElementById('b-title').value.trim(),
+        subtitle: document.getElementById('b-sub').value.trim(),
+        image_url: img,
+        is_published: document.getElementById('b-pub').checked
+      };
+      if (await dbUpsert('banners', row, 'banners')) {
+        state.editingId = null;
+        showToast('تم حفظ البانر بنجاح');
+        renderAdminTabContent();
+      }
+    }
+
+    async function savePostForm(e) {
+      e.preventDefault();
+      const existing = state.editingId ? state.posts.find(x => x.id === state.editingId) : null;
+      const f = document.getElementById('po-file').files[0];
+      let img = existing?.image_url || '';
+      if (f) img = await uploadImageFile(f, 'posts');
+      const row = {
+        id: existing?.id,
+        title: document.getElementById('po-title').value.trim(),
+        content: document.getElementById('po-content').value.trim(),
+        image_url: img,
+        is_published: document.getElementById('po-pub').checked
+      };
+      if (await dbUpsert('posts', row, 'posts')) {
+        state.editingId = null;
+        showToast('تم حفظ المنشور بنجاح');
+        renderAdminTabContent();
+      }
+    }
+
+    async function saveTipForm(e) {
+      e.preventDefault();
+      const existing = state.editingId ? state.tips.find(x => x.id === state.editingId) : null;
+      const f = document.getElementById('t-file').files[0];
+      let img = existing?.image_url || '';
+      if (f) img = await uploadImageFile(f, 'tips');
+      const row = {
+        id: existing?.id,
+        episode_number: document.getElementById('t-ep').value.trim(),
+        title: document.getElementById('t-title').value.trim(),
+        summary: document.getElementById('t-sum').value.trim(),
+        content: document.getElementById('t-content').value.trim(),
+        image_url: img,
+        is_published: document.getElementById('t-pub').checked
+      };
+      if (await dbUpsert('tips', row, 'tips')) {
+        state.editingId = null;
+        showToast('تم حفظ حلقة معلومة من الجبيري');
+        renderAdminTabContent();
+      }
+    }
+
+    async function saveSettingsForm(e) {
+      e.preventDefault();
+      const updated = {
+        ...state.settings,
+        welcome_title: document.getElementById('st-wtitle').value.trim(),
+        welcome_subtitle: document.getElementById('st-wsub').value.trim(),
+        address: document.getElementById('st-addr').value.trim(),
+        whatsapp: document.getElementById('st-wa').value.trim(),
+        phone_secondary: document.getElementById('st-p2').value.trim(),
+        landline: document.getElementById('st-land').value.trim()
+      };
+      if (HAS_SUPABASE) {
+        const { error } = await sb.from('store_settings').update(updated).eq('id', 1);
+        if (error) { showToast('خطأ في حفظ الإعدادات: ' + error.message); return; }
+        await loadAllData();
+      } else {
+        state.settings = updated;
+        saveLocalData();
+        renderAll();
+      }
+      showToast('تم تحديث بيانات التواصل والإعدادات بنجاح');
+    }
+
+    function exportBackup() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        settings: state.settings,
+        categories: state.categories,
+        products: state.products,
+        seasons: state.seasons,
+        banners: state.banners,
+        posts: state.posts,
+        tips: state.tips
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `aljubairi-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('تم تنزيل النسخة الاحتياطية بنجاح');
+    }
+
+    window.addEventListener('hashchange', checkHashProduct);
+    loadAllData();
+  </script>
+</body>
+</html>
